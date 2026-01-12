@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>week calculator</title>
+        <style>
+            body{
+    background-image: url(https://logos.flamingtext.com/Word-Logos/week-design-girls-name.png);
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+        </style>
+    </head>
+    <body>
+        <center>
+            <div>
+                <h1>Codeyoung Week calculator</h1>
+                <label>Select a Date</label>
+                <input type="date" id="dateinput">
+                <button onclick="calculatorWeek()">Calculate Week Number</button>
+                <p id="result"></p>
+            </div>
+        </center>
+        <script>
+            function calculatorWeek(){
+                let dateinput = document.getElementById("dateinput").value;
+                let output = document.getElementById("result");
+                if(!dateinput){
+                    alert("enter a valid date");
+                }
+                let date = new Date(dateinput);
+                let firstDayOfYear = new Date(date.getFullYear(),0 ,1);
+                let days = Math.floor((date-firstDayOfYear)/(24*60*60*1000));
+                let weekNumber = Math.ceil((days + firstDayOfYear.getDay() + 1) / 7);
+                // output.innerHTML = ` week number of ${date}:${weekNumber} `;
+                output.innerHTML = new Date();
+            }
+
+        </script>
+
+    </body>
+
+</html>
